@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <!--
-  LALATA MUSIC · Página de inicio para Vercel (con vista previa en redes)
+  LALATA MUSIC · Página única para Vercel (solo este archivo index.html)
 
-  CAMBIA SOLO ESTO con "Buscar y reemplazar" (Ctrl + H):
-    URL_APPS_SCRIPT  →  tu URL de Apps Script que termina en /exec
-                        ej: https://script.google.com/macros/s/AKfy...xyz/exec
-    URL_VERCEL       →  tu dirección de Vercel CON "/" al final
-                        ej: https://lalatamusic.vercel.app/
+  PENDIENTE (opcional) con "Buscar y reemplazar" (Ctrl + H):
+    (Botón "Abrir": ya tiene tu URL de Apps Script puesta.)
+    URL_IMAGEN       →  enlace directo de la imagen para la vista previa en redes
+                        (sube og-image.jpg a Google Drive, compártela como
+                        "Cualquier persona con el enlace" y usa:
+                        https://lh3.googleusercontent.com/d/ID_DEL_ARCHIVO )
+                        Si no la pones, la vista previa sale igual con título
+                        y descripción, pero sin imagen.
 -->
 <html lang="es">
 <head>
@@ -22,9 +25,8 @@
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="LaLata Music · Sonido fuera de lo normal para gente bacán">
 <meta property="og:description" content="Ecualización de autorradio, Auto Mix al golpe y música activa 24/7. Dale play.">
-<meta property="og:url" content="URL_VERCEL">
-<meta property="og:image" content="URL_VERCELog-image.jpg">
-<meta property="og:image:secure_url" content="URL_VERCELog-image.jpg">
+<meta property="og:image" content="URL_IMAGEN">
+<meta property="og:image:secure_url" content="URL_IMAGEN">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,12 +36,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LaLata Music · Sonido fuera de lo normal para gente bacán">
 <meta name="twitter:description" content="Ecualización de autorradio, Auto Mix al golpe y música activa 24/7. Dale play.">
-<meta name="twitter:image" content="URL_VERCELog-image.jpg">
+<meta name="twitter:image" content="URL_IMAGEN">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%23ff7a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='18' fill='%2307080a' stroke='url%28%23g%29' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='13.2' fill='%23111418'/%3E%3Cpath d='M16.4 13.4v12.6h9.4' fill='none' stroke='url%28%23g%29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27.4' cy='12.6' r='1.9' fill='%23ff3d3d'/%3E%3C/svg%3E">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="LaLata Music">
 
 <style>
@@ -116,7 +115,7 @@
         <li><span>●</span>24/7</li>
       </ul>
 
-      <a class="open" id="openApp" href="URL_APPS_SCRIPT" target="_blank" rel="noopener">
+      <a class="open" id="openApp" href="https://script.google.com/macros/s/AKfycbx_77VA72pyfCDtV6OaYSfkuEpoZFF2Z4tq19T3gNbSfvUdxje2ay_LaE-vrigBv9hb/exec" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
         Abrir LaLata Music
       </a>
