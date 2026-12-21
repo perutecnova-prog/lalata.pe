@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!--
+  LALATA MUSIC · Página de inicio para Vercel (con vista previa en redes)
+
+  CAMBIA SOLO ESTO con "Buscar y reemplazar" (Ctrl + H):
+    URL_APPS_SCRIPT  →  tu URL de Apps Script que termina en /exec
+                        ej: https://script.google.com/macros/s/AKfy...xyz/exec
+    URL_VERCEL       →  tu dirección de Vercel CON "/" al final
+                        ej: https://lalatamusic.vercel.app/
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LaLata Music · Sonido fuera de lo normal para gente bacán</title>
+<meta name="description" content="Música con ecualización de autorradio, Auto Mix al golpe y activos 24/7. Escucha y descarga lista para el carro.">
+<meta name="theme-color" content="#07080a">
+
+<!-- Vista previa: WhatsApp, Facebook, Messenger, Instagram, Telegram, LinkedIn, Discord -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LaLata Music">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="LaLata Music · Sonido fuera de lo normal para gente bacán">
+<meta property="og:description" content="Ecualización de autorradio, Auto Mix al golpe y música activa 24/7. Dale play.">
+<meta property="og:url" content="URL_VERCEL">
+<meta property="og:image" content="URL_VERCELog-image.jpg">
+<meta property="og:image:secure_url" content="URL_VERCELog-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LaLata Music · Sonido fuera de lo normal para gente bacán">
+
+<!-- Vista previa: X / Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LaLata Music · Sonido fuera de lo normal para gente bacán">
+<meta name="twitter:description" content="Ecualización de autorradio, Auto Mix al golpe y música activa 24/7. Dale play.">
+<meta name="twitter:image" content="URL_VERCELog-image.jpg">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%23ff7a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='18' fill='%2307080a' stroke='url%28%23g%29' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='13.2' fill='%23111418'/%3E%3Cpath d='M16.4 13.4v12.6h9.4' fill='none' stroke='url%28%23g%29' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='27.4' cy='12.6' r='1.9' fill='%23ff3d3d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="LaLata Music">
+
+<style>
+  :root{--amb:#ffb020;--amb2:#ff7a00;--bg:#07080a;--panel:#111418;--line:#262b32;--tx:#eef1f4;--mut:#8b939c}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;
+    background:radial-gradient(700px 420px at 50% 0%,rgba(255,122,0,.22),transparent 70%),
+               radial-gradient(500px 300px at 100% 100%,rgba(255,176,32,.08),transparent 70%),var(--bg)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:40px 40px;mask-image:radial-gradient(circle at 50% 30%,#000,transparent 75%)}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px 24px;position:relative}
+  .card{width:100%;max-width:520px;text-align:center}
+
+  /* parlante con el logo */
+  .sp{position:relative;width:190px;height:190px;margin:0 auto 26px;border-radius:50%;
+    background:radial-gradient(circle,#1d2127 0 30%,#0c0e11 31% 46%,#161a1f 47% 62%,#08090b 63% 100%);
+    border:1px solid #2a2f36;box-shadow:inset 0 0 50px rgba(0,0,0,.8),0 0 70px rgba(255,122,0,.25)}
+  .sp i{position:absolute;inset:-10%;border-radius:50%;border:2px solid rgba(255,176,32,.35);opacity:0;animation:wave 2.6s ease-out infinite}
+  .sp i:nth-child(2){animation-delay:.85s}.sp i:nth-child(3){animation-delay:1.7s}
+  .sp svg{position:absolute;left:50%;top:50%;width:62%;height:62%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px rgba(255,176,32,.35));animation:bump .47s ease-in-out infinite alternate}
+  @keyframes wave{0%{transform:scale(.62);opacity:.9}100%{transform:scale(1.2);opacity:0}}
+  @keyframes bump{to{transform:translate(-50%,-50%) scale(1.05)}}
+
+  .bn{font-weight:900;font-size:34px;letter-spacing:.08em;line-height:1}.bn b{color:var(--amb)}
+  .sub{font-size:12px;font-weight:700;letter-spacing:.34em;color:var(--mut);margin-top:8px}
+  h1{font-size:clamp(28px,7vw,40px);font-weight:900;line-height:1.08;margin:26px 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--amb)}
+  p.lead{color:var(--mut);font-size:16px;line-height:1.55;margin:0 auto;max-width:420px}
+
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+  .chips li{padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:700}
+  .chips li span{color:var(--amb);margin-right:6px}
+
+  .open{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:380px;margin:0 auto;padding:18px 26px;border-radius:999px;
+    background:linear-gradient(135deg,#ffc14a,var(--amb2));color:#140b00;font-size:18px;font-weight:900;text-decoration:none;letter-spacing:.01em;
+    box-shadow:0 14px 40px rgba(255,122,0,.35);transition:transform .15s,filter .15s}
+  .open:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .open:active{transform:translateY(0)}
+  .open svg{width:22px;height:22px;flex:none}
+  .share{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .share:hover{border-color:var(--amb)}
+  .share svg{width:16px;height:16px}
+  .note{font-size:12px;color:var(--mut);margin-top:16px}
+
+  footer{text-align:center;padding:18px 20px 26px;font-size:12px;color:var(--mut);position:relative}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;padding:10px 18px;border-radius:999px;
+    background:#1a1d22;border:1px solid var(--line);font-size:13px;font-weight:700;transition:.25s;pointer-events:none}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.sp i,.sp svg{animation:none}}
+</style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <div class="sp" aria-hidden="true"><i></i><i></i><i></i>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="18" fill="none" stroke="url(#lg)" stroke-width="2.4"/><circle cx="20" cy="20" r="13.2" fill="#111418" stroke="#2c3138"/>
+        <path d="M16.4 13.4v12.6h9.4" fill="none" stroke="url(#lg)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30.6 6.8a8 8 0 0 1 2.6 2.6M28.4 9.6a4.4 4.4 0 0 1 1.5 1.5" fill="none" stroke="#ff3d3d" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="27.4" cy="12.6" r="1.7" fill="#ff3d3d"/></svg></div>
+      <div class="bn">LALATA <b>MUSIC</b></div>
+      <div class="sub">ACTIVOS 24/7</div>
+
+      <h1>Sonido <em>fuera de lo normal</em> para gente bacán.</h1>
+      <p class="lead">Música con ecualización de autorradio y mezcla al golpe. Escucha aquí y descarga lista para el carro.</p>
+
+      <ul class="chips">
+        <li><span>▮▮</span>EQ de autorradio</li>
+        <li><span>⇄</span>Auto Mix al golpe</li>
+        <li><span>●</span>24/7</li>
+      </ul>
+
+      <a class="open" id="openApp" href="URL_APPS_SCRIPT" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+        Abrir LaLata Music
+      </a>
+
+      <button class="share" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        Compartir
+      </button>
+      <div class="note">Se abre en una ventana nueva.</div>
+    </div>
+  </main>
+
+  <footer>© <span id="y"></span> LaLata Music · Todos los derechos reservados.</footer>
+  <div id="toast" role="status"></div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    var toast = function (t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(function () { e.classList.remove('on'); }, 2200); };
+    document.getElementById('shareBtn').addEventListener('click', function () {
+      var data = { title: 'LaLata Music', text: 'Sonido fuera de lo normal para gente bacán 🔊', url: location.href.split('#')[0] };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var done = function () { toast('Enlace copiado'); };
+      var old = function () { var i = document.createElement('input'); i.value = data.url; document.body.appendChild(i); i.select();
+        try { document.execCommand('copy'); done(); } catch (e) { toast('No se pudo copiar'); } i.remove(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(done, old); else old();
+    });
+  </script>
+</body>
+</html>
